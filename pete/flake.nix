@@ -1,16 +1,16 @@
 {
   inputs = {
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/*";
-    nixpkgs.url = "https://flakehub.com/f/NixOS/nixpkgs/0.2605";
+    nixpkgs.url = "https://flakehub.com/f/NixOS/nixpkgs/0.2611";
     nixpkgs-unstable.url = "https://flakehub.com/f/NixOS/nixpkgs/0.1";
 
     nix-darwin = {
-      url = "https://flakehub.com/f/nix-darwin/nix-darwin/0.2605";
+      url = "https://flakehub.com/f/nix-darwin/nix-darwin/0.2611";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     home-manager = {
-      url = "https://flakehub.com/f/nix-community/home-manager/0.2605.6823";
+      url = "https://flakehub.com/f/nix-community/home-manager/0.2611.7656";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -25,8 +25,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # https://flakehub.com/f/hyprwm/Hyprland/0.55.4 is a RANGE not a version pin.
-    Hyprland.url = "https://flakehub.com/f/hyprwm/Hyprland/=0.56.1";
+    # https://flakehub.com/f/hyprwm/Hyprland/0.XX.X is a RANGE not a version pin.
+    Hyprland.url = "https://flakehub.com/f/hyprwm/Hyprland/=0.57.2";
 
     hyprland-plugins = {
       url = "github:hyprwm/hyprland-plugins";
@@ -36,16 +36,13 @@
     nix-slop-dev.url = "github:pete3n/nix-slop-dev";
 
     nixvim = {
-      url = "github:pete3n/nixvim-flake?ref=nixos-26.05";
+      url = "github:pete3n/nixvim-flake?ref=nixos-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     hyprcursor.url = "github:hyprwm/hyprcursor";
 
-    agenix = {
-      url = "github:ryantm/agenix";
-      inputs.darwin.follows = "nix-darwin";
-    };
+    agenix.url = "github:ryantm/agenix";
   };
 
   outputs =

@@ -161,7 +161,7 @@ in
           cdrom = [ domain.groups.sshUsers ];
           users = [ domain.groups.sshUsers ];
         };
-        package = pkgs.kanidm_1_11;
+        package = pkgs.kanidm_1_12;
       }
     );
 

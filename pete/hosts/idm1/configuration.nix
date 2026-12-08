@@ -227,7 +227,7 @@ in
       # kanidm, the directory, served with idm1's internal ACME cert.
       kanidm-server = {
         enable = true;
-        package = pkgs.kanidm_1_11;
+        package = pkgs.kanidm_1_12;
         inherit (node) fqdn;
         inherit (domain) domain;
         inherit (domain.idm) origin;
