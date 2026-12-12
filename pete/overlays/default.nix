@@ -64,6 +64,17 @@ let
         '';
       });
 
+      # nixpkgs runs the upstream app.asar under its default Electron rather
+      # than the one Standard Notes ships with. 26.11 moved that default to
+      # Electron 45, where the renderer fails with
+      #   Uncaught (in promise) Error: Buffer is not defined
+      # and the window stays blank (frame and menu only). Electron 44 still
+      # provides the Node global the app expects. Delete this once the nixpkgs
+      # package pins a compatible Electron or upstream stops relying on Buffer.
+      standardnotes = final.standardnotes.override {
+        electron = final.electron_44;
+      };
+
       # Defaults to the Wayland Qt platform, which it does not render
       # correctly under. Forcing xcb puts it through XWayland.
       _86box = final._86box-with-roms.overrideAttrs (oldAttrs: {

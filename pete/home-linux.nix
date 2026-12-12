@@ -51,6 +51,6 @@ in
   home.packages = with pkgs; [
     local.vipAccess # Provision Symantec VIP TOTP
     nextcloud-client
-    standardnotes
+    mod.standardnotes # Pinned to Electron 44; see overlays/default.nix.
   ];
 }
