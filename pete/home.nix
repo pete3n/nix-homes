@@ -130,6 +130,10 @@ in
         "R ${home}"
         "- ${home}/.cache"
         "- ${home}/Downloads"
+        # Claude jail scratch space is throwaway, and test harnesses leave
+        # unreadable dirs there that fail the whole backup (borg exit 105).
+        # `!` stops borg from even opening the dir; `-` would still walk it.
+        "! sh:${home}/.local/state/claude/projects/*/tmp"
       ];
     };
 
