@@ -225,6 +225,21 @@ in
           ControlPath = "~/.ssh/control-%r@%h:%p";
           ControlPersist = "10m";
         };
+
+        "metallic1" = {
+          HostName = "metallic1.p22.lan";
+          User = user;
+          IdentityFile = [
+            "${home}/.ssh/id_ed25519_sk_rk_pete"
+            "${home}/.ssh/id_ed25519_sk_rk_pete_backup"
+          ];
+          IdentitiesOnly = true;
+          IdentityAgent = "none";
+          ControlMaster = "auto";
+          ControlPath = "~/.ssh/control-%r@%h:%p";
+          ControlPersist = "10m";
+        };
+					
         # The Unraid boxes have no kanidm: root with the legacy key until
         # they get a replacement.
         "backup" = {
