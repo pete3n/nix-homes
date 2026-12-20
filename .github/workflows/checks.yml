@@ -1,12 +1,13 @@
-# nix-homes' style checks: the same as nix-space's. Every Nix, Python and
-# shell file must be formatted as nxs-treefmt formats it, and pass
-# nxs-lint, the same two packages the homes' pre-commit hook runs. Each
-# job only calls checks/run, so a failure can be reproduced locally with
-# the same command.
+# nix-homes' checks, the same as nix-space's. Style first: every Nix,
+# Python and shell file must be formatted as nxs-treefmt formats it, and
+# pass nxs-lint, the same two packages the homes' pre-commit hook runs.
+# Then evaluation: every host and home, against the nix-space the lock
+# pins. Each job only calls checks/run, so a failure can be reproduced
+# locally with the same command.
 #
 # CI never pushes a fix: run `checks/run format` (or treefmt) locally,
 # commit what it changed, and push again.
-name: style
+name: checks
 
 on:
   push:
@@ -19,7 +20,7 @@ permissions:
 
 # A newer push to the same branch makes an older run's result moot.
 concurrency:
-  group: style-${{ github.ref }}
+  group: checks-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -48,3 +49,17 @@ jobs:
           fetch-depth: 0
       - uses: cachix/install-nix-action@v31
       - run: checks/run lint
+
+  # Every host and home evaluated, building nothing. It waits for the
+  # style jobs: they take seconds and this takes minutes, so a style slip
+  # fails fast and costs nothing more.
+  evaluation:
+    needs: [formatting, linting]
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: cachix/install-nix-action@v31
+      - run: checks/run eval
