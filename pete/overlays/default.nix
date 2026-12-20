@@ -84,14 +84,39 @@ let
       });
     };
   };
+
+  # Fixes that replace a package in place rather than adding it under
+  # pkgs.mod: other packages build on top of these, and only an in-place
+  # replacement reaches them.
+  #
+  # Like pkgs.mod, each entry names its defect so it can be deleted once
+  # upstream catches up.
+  fixed-packages = _final: prev: {
+    # On aarch64-darwin, llama-cpp 1.0.0 fails one of its 57 tests during the
+    # build: test-quant-type-selection compares its choice of quantization
+    # types against a stored snapshot, and "10/11 models passed". The other
+    # 56, including the inference ones, pass. whisper-cpp builds on llama-cpp,
+    # so without this the whole home-manager build on metallic1 fails.
+    #
+    # Only darwin skips the tests. On Linux the package stays identical to
+    # upstream, so it still comes from the binary cache instead of being
+    # rebuilt. Delete once `nix build nixpkgs#llama-cpp` works on
+    # aarch64-darwin again.
+    llama-cpp =
+      if prev.stdenv.hostPlatform.isDarwin then
+        prev.llama-cpp.overrideAttrs { doCheck = false; }
+      else
+        prev.llama-cpp;
+  };
 in
 {
-  inherit local-packages mod-packages;
+  inherit local-packages mod-packages fixed-packages;
   inherit (nsOverlays) unstable-packages nix-space-packages;
 
   all = nsOverlays.shared ++ [
     (nsOverlays.pins.hyprland inputs.Hyprland)
     local-packages
     mod-packages
+    fixed-packages
   ];
 }
