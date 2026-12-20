@@ -331,8 +331,8 @@ in
       settings.Resolve = {
         DNSSEC = "allow-downgrade";
         # No DNS-over-TLS: Unbound on the OPNsense box is not answering TLS on
-        # port 853. Opportunistic retries TLS every few hours, and each retry 
-				# stalls lookups for 3-4 seconds.
+        # port 853. Opportunistic retries TLS every few hours, and each retry
+        # stalls lookups for 3-4 seconds.
         DNSOverTLS = "no";
         DNS = [ "192.168.1.1" ];
         Domains = [ "p22.lan" ];
