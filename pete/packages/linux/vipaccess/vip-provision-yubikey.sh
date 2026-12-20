@@ -36,30 +36,42 @@ ACCOUNT_NAME="VIP"
 REQUIRE_TOUCH="true"
 
 while [[ $# -gt 0 ]]; do
-  case "$1" in
-    -t|--token-model) TOKEN_MODEL="$2"; shift 2 ;;
-    -n|--name)        ACCOUNT_NAME="$2"; shift 2 ;;
-    --no-touch)       REQUIRE_TOUCH="false"; shift ;;
-    -h|--help)
-      grep '^#' "$0" | grep -v '^#!' | sed 's/^# \?//'
-      exit 0
-      ;;
-    *) echo "Unknown argument: $1" >&2; exit 1 ;;
-  esac
+	case "$1" in
+		-t | --token-model)
+			TOKEN_MODEL="$2"
+			shift 2
+			;;
+		-n | --name)
+			ACCOUNT_NAME="$2"
+			shift 2
+			;;
+		--no-touch)
+			REQUIRE_TOUCH="false"
+			shift
+			;;
+		-h | --help)
+			grep '^#' "$0" | grep -v '^#!' | sed 's/^# \?//'
+			exit 0
+			;;
+		*)
+			echo "Unknown argument: $1" >&2
+			exit 1
+			;;
+	esac
 done
 
 for cmd in bwrap vipaccess ykman; do
-  if ! command -v "$cmd" &>/dev/null; then
-    echo "ERROR: '$cmd' not found in PATH." >&2
-    echo "Run this script via: nix shell nixpkgs#bubblewrap nixpkgs#python3Packages.python-vipaccess nixpkgs#yubikey-manager" >&2
-    exit 1
-  fi
+	if ! command -v "$cmd" &>/dev/null; then
+		echo "ERROR: '$cmd' not found in PATH." >&2
+		echo "Run this script via: nix shell nixpkgs#bubblewrap nixpkgs#python3Packages.python-vipaccess nixpkgs#yubikey-manager" >&2
+		exit 1
+	fi
 done
 
 echo "Checking for Yubikey..."
 if ! ykman info &>/dev/null; then
-  echo "ERROR: No Yubikey detected. Insert your Yubikey and try again." >&2
-  exit 1
+	echo "ERROR: No Yubikey detected. Insert your Yubikey and try again." >&2
+	exit 1
 fi
 
 echo "Yubikey found."
@@ -96,24 +108,24 @@ echo ""
 #   No other host paths are mounted.
 
 PROVISION_OUTPUT=$(
-  bwrap \
-    --ro-bind /nix /nix \
-    --ro-bind-try /etc/ssl /etc/ssl \
-    --ro-bind-try /etc/static/ssl /etc/static/ssl \
-    --ro-bind /etc/resolv.conf /etc/resolv.conf \
-    --tmpfs /tmp \
-    --tmpfs /home \
-    --tmpfs /root \
-    --proc /proc \
-    --dev /dev \
-    --unshare-pid \
-    --unshare-ipc \
-    --unshare-uts \
-    --new-session \
-    --setenv HOME /home \
-    --setenv TMPDIR /tmp \
-    -- \
-    vipaccess provision --print --token-model "$TOKEN_MODEL"
+	bwrap \
+		--ro-bind /nix /nix \
+		--ro-bind-try /etc/ssl /etc/ssl \
+		--ro-bind-try /etc/static/ssl /etc/static/ssl \
+		--ro-bind /etc/resolv.conf /etc/resolv.conf \
+		--tmpfs /tmp \
+		--tmpfs /home \
+		--tmpfs /root \
+		--proc /proc \
+		--dev /dev \
+		--unshare-pid \
+		--unshare-ipc \
+		--unshare-uts \
+		--new-session \
+		--setenv HOME /home \
+		--setenv TMPDIR /tmp \
+		-- \
+		vipaccess provision --print --token-model "$TOKEN_MODEL"
 )
 
 # vipaccess provision -p prints:
@@ -129,11 +141,11 @@ EXPIRY=$(echo "$PROVISION_OUTPUT" | grep 'expires on this date' | grep -o '[0-9T
 SECRET=$(echo "$OTPAUTH_URI" | grep -o 'secret=[^&]*' | cut -d= -f2)
 
 if [[ -z "$SECRET" || -z "$CREDENTIAL_ID" ]]; then
-  echo "" >&2
-  echo "ERROR: Failed to parse provisioning output." >&2
-  echo "Raw output:" >&2
-  echo "$PROVISION_OUTPUT" >&2
-  exit 1
+	echo "" >&2
+	echo "ERROR: Failed to parse provisioning output." >&2
+	echo "Raw output:" >&2
+	echo "$PROVISION_OUTPUT" >&2
+	exit 1
 fi
 
 echo ""
@@ -159,73 +171,73 @@ echo "  Expires       : $EXPIRY"
 
 TOUCH_FLAG=""
 if [[ "$REQUIRE_TOUCH" == "true" ]]; then
-  TOUCH_FLAG="-t"
+	TOUCH_FLAG="-t"
 fi
 
 import_to_key() {
-  local serial="$1"
-  local label="$2"
+	local serial="$1"
+	local label="$2"
 
-  echo "Importing to Yubikey (serial: $serial)..."
-  # shellcheck disable=SC2086
-  ykman --device "$serial" oath accounts add \
-    -o TOTP \
-    -a SHA1 \
-    -d 6 \
-    -P 30 \
-    $TOUCH_FLAG \
-    "$ACCOUNT_NAME" \
-    "$SECRET"
-  echo "  ✓ $label (serial: $serial) — import successful"
+	echo "Importing to Yubikey (serial: $serial)..."
+	# shellcheck disable=SC2086
+	ykman --device "$serial" oath accounts add \
+		-o TOTP \
+		-a SHA1 \
+		-d 6 \
+		-P 30 \
+		$TOUCH_FLAG \
+		"$ACCOUNT_NAME" \
+		"$SECRET"
+	echo "  ✓ $label (serial: $serial) — import successful"
 }
 
 # Collect serials of all currently connected keys
 mapfile -t SERIALS < <(ykman list --serials 2>/dev/null)
 
 if [[ ${#SERIALS[@]} -eq 0 ]]; then
-  echo "ERROR: No Yubikeys detected." >&2
-  exit 1
+	echo "ERROR: No Yubikeys detected." >&2
+	exit 1
 fi
 
 KEY_COUNT=1
 for SERIAL in "${SERIALS[@]}"; do
-  echo ""
-  echo "--- Key $KEY_COUNT (serial: $SERIAL) ---"
-  import_to_key "$SERIAL" "Key $KEY_COUNT"
-  (( KEY_COUNT++ )) || true
+	echo ""
+	echo "--- Key $KEY_COUNT (serial: $SERIAL) ---"
+	import_to_key "$SERIAL" "Key $KEY_COUNT"
+	((KEY_COUNT++)) || true
 done
 
 while true; do
-  echo ""
-  read -r -p "Import to another Yubikey? (swap key now, then press y, or press n to finish): " ANOTHER
-  case "$ANOTHER" in
-    [Yy]*)
-      # Re-scan for connected keys, find any new serial
-      mapfile -t CURRENT_SERIALS < <(ykman list --serials 2>/dev/null)
-      NEW_SERIALS=()
-      for S in "${CURRENT_SERIALS[@]}"; do
-        already=false
-        for DONE in "${SERIALS[@]}"; do
-          [[ "$S" == "$DONE" ]] && already=true
-        done
-        $already || NEW_SERIALS+=("$S")
-      done
+	echo ""
+	read -r -p "Import to another Yubikey? (swap key now, then press y, or press n to finish): " ANOTHER
+	case "$ANOTHER" in
+		[Yy]*)
+			# Re-scan for connected keys, find any new serial
+			mapfile -t CURRENT_SERIALS < <(ykman list --serials 2>/dev/null)
+			NEW_SERIALS=()
+			for S in "${CURRENT_SERIALS[@]}"; do
+				already=false
+				for DONE in "${SERIALS[@]}"; do
+					[[ "$S" == "$DONE" ]] && already=true
+				done
+				$already || NEW_SERIALS+=("$S")
+			done
 
-      if [[ ${#NEW_SERIALS[@]} -eq 0 ]]; then
-        echo "No new Yubikey detected. Make sure the new key is connected and try again."
-      else
-        for SERIAL in "${NEW_SERIALS[@]}"; do
-          echo ""
-          echo "--- Key $KEY_COUNT (serial: $SERIAL) ---"
-          import_to_key "$SERIAL" "Key $KEY_COUNT"
-          SERIALS+=("$SERIAL")
-          (( KEY_COUNT++ )) || true
-        done
-      fi
-      ;;
-    [Nn]*) break ;;
-    *) echo "Please answer y or n." ;;
-  esac
+			if [[ ${#NEW_SERIALS[@]} -eq 0 ]]; then
+				echo "No new Yubikey detected. Make sure the new key is connected and try again."
+			else
+				for SERIAL in "${NEW_SERIALS[@]}"; do
+					echo ""
+					echo "--- Key $KEY_COUNT (serial: $SERIAL) ---"
+					import_to_key "$SERIAL" "Key $KEY_COUNT"
+					SERIALS+=("$SERIAL")
+					((KEY_COUNT++)) || true
+				done
+			fi
+			;;
+		[Nn]*) break ;;
+		*) echo "Please answer y or n." ;;
+	esac
 done
 
 echo ""
@@ -254,6 +266,6 @@ echo ""
 echo "If enrollment is rejected, the institution may require the other"
 echo "token model. Delete from all keys and re-provision:"
 for S in "${SERIALS[@]}"; do
-  echo "  ykman --device $S oath accounts delete $ACCOUNT_NAME"
+	echo "  ykman --device $S oath accounts delete $ACCOUNT_NAME"
 done
 echo "  vip-provision-yubikey -t SYDC   # if you used SYMC, or vice versa"

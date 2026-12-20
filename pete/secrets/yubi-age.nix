@@ -1,6 +1,6 @@
 { lib, nixSpaceAttrs, ... }:
 let
-  user = nixSpaceAttrs.user;
+  inherit (nixSpaceAttrs) user;
 in
 {
   environment.etc."age/${user}/age-plugin-yubikeys".source = ./age-plugin-yubikeys;

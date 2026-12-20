@@ -11,14 +11,14 @@ HOST_KEY="/etc/ssh/ssh_host_ed25519_key.pub"
 
 # 1. Verify prerequisites
 if [ ! -f "${HOST_KEY}" ]; then
-  printf "Host key not found at %s\n" "${HOST_KEY}" >&2
-  printf "Ensure services.openssh.enable = true and sshd has started at least once\n" >&2
-  exit 1
+	printf "Host key not found at %s\n" "${HOST_KEY}" >&2
+	printf "Ensure services.openssh.enable = true and sshd has started at least once\n" >&2
+	exit 1
 fi
 
 if [ ! -f "${IDENTITY}" ]; then
-  printf "Yubikey identity not found at %s\n" "${IDENTITY}" >&2
-  exit 1
+	printf "Yubikey identity not found at %s\n" "${IDENTITY}" >&2
+	exit 1
 fi
 
 # 2. Display host public key — operator must manually verify it matches secrets.nix
