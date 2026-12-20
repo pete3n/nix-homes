@@ -109,6 +109,13 @@ in
       };
     };
 
+    # Builds aarch64-darwin natively, and aarch64-linux in Determinate Nix's
+    # own Linux VM. Much faster than black8's qemu emulation for aarch64.
+    nix.buildHost = {
+      enable = true;
+      authorizedKeys = import ../../builder-keys.nix;
+    };
+
     security.yubikey.u2f = {
       enable = hasTag "yubi-u2f" tags;
       origin = "pam://p22";
