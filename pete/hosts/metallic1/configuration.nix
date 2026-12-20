@@ -148,6 +148,11 @@ in
   programs.zsh.enable = true;
   environment.shells = [ pkgs.zsh ];
 
+  # The darwin counterpart of i18n.defaultLocale on the NixOS hosts, which
+  # nix-darwin doesn't have. Terminal.app sets LANG itself, but SSH logins and
+  # launchd jobs get none, and Nix-built tools then fall back to the "C"
+  # locale (or warn about it).
+  environment.variables.LANG = "en_US.UTF-8";
   time.timeZone = "America/New_York";
 
   # System-level fonts. home-manager's font directory is not on the Core Text
