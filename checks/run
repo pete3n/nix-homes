@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+# The one entry point for nix-homes' checks. CI calls only this script,
+# so any CI job can be reproduced on a desk with the same command.
+#
+#   checks/run format              format this checkout with nxs-treefmt
+#                                  (Nix, Python, shell), as the hook does;
+#                                  exits 1 if any file changed, leaving
+#                                  the change to commit
+#   checks/run lint                lint this checkout with nxs-lint
+#                                  (statix, deadnix, shellcheck, ruff
+#                                  check, shebangs); exits 1 on any finding
+#
+# The tools are nix-space's nxs-treefmt and nxs-lint, built by
+# checks/tools.nix from the nix-space and nixpkgs pete/flake.lock pins:
+# the same build the homes' pre-commit hook runs. The hook's own test
+# runs in nix-space's CI, where the hook is written.
+
+set -euo pipefail
+
+checks_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+root="$(git -C "$checks_dir" rev-parse --show-toplevel)"
+
+die() {
+	printf '\nchecks: %s\n' "$*" >&2
+	exit 1
+}
+
+nix_() {
+	nix --extra-experimental-features 'nix-command flakes' "$@"
+}
+
+usage() {
+	sed -n '/^#   checks/,/^#$/p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//' >&2
+	exit 2
+}
+
+# build <tool>: the store path of one of checks/tools.nix's tools.
+build() {
+	nix_ build --no-link --print-out-paths --file "$checks_dir/tools.nix" "$1" \
+		|| die "building $1 failed (above)."
+}
+
+# format: nxs-treefmt over this checkout, with --ci: no cache, and exit 1
+# when it changed a file. It formats in place, so on a desk the fix is
+# already made and only needs committing; in CI the checkout is thrown
+# away, and the job fails.
+format() {
+	local treefmt
+	treefmt="$(build treefmt)"
+	# Through nix shell, not $treefmt/bin directly: the development jail
+	# can't see the store, but nix can still run what is in it.
+	nix_ shell "$treefmt" --command treefmt --ci --tree-root "$root" \
+		|| die "some files weren't formatted (above). Commit what treefmt formatted here, then push again."
+}
+
+# lint: nxs-lint over this checkout. It never changes a file: each finding
+# above is for a person to fix, or to suppress on its line with a comment
+# saying why.
+lint() {
+	local nxs_lint
+	nxs_lint="$(build lint)"
+	nix_ shell "$nxs_lint" --command nxs-lint --tree-root "$root" \
+		|| die "nxs-lint found mistakes (above). Fix them, or suppress one on its line with a comment saying why, then push again."
+}
+
+case "${1:-}" in
+	format) format ;;
+	lint) lint ;;
+	*) usage ;;
+esac
