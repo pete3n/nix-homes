@@ -5,6 +5,7 @@
 {
   config,
   lib,
+  inputs,
   pkgs,
   nixSpaceLib,
   nixSpaceAttrs,
@@ -88,6 +89,17 @@ in
       buildHost = {
         enable = true;
         authorizedKeys = import ../../builder-keys.nix;
+      };
+
+      # black8 is also a client, for aarch64-linux: metallic1 builds it
+      # natively, which beats the qemu emulation below. Its own entry in the
+      # shared list is skipped, so only metallic1 is used. The emulation stays
+      # for armv7l and as the fallback when metallic1 is off.
+      remoteBuilders = lib.mkIf (hasTag "p22" tags) {
+        enable = true;
+        machines = import ../../build-machines.nix {
+          sshKeyFile = config.age.secrets.p22-build-key.path;
+        };
       };
     };
 
@@ -246,13 +258,25 @@ in
     };
   };
 
-  age.secrets = lib.optionalAttrs (hasTag "crypto" tags) {
-    bitcoind-rpc-hmac = {
-      file = ../../secrets/bitcoind-rpc-hmac.age;
-      owner = config.nixSpace.services.bitcoind.user;
-      mode = "0400";
+  age.secrets =
+    lib.optionalAttrs (hasTag "p22" tags) {
+      # Key black8's nix daemon logs in to other builders with. Root-only:
+      # the daemon runs as root, and nothing else should read it.
+      p22-build-key = {
+        file = "${inputs.nix-space}/hosts/${host}/secrets/p22-build-key.age";
+        path = "/etc/nix/p22-build-key";
+        owner = "root";
+        group = "root";
+        mode = "0400";
+      };
+    }
+    // lib.optionalAttrs (hasTag "crypto" tags) {
+      bitcoind-rpc-hmac = {
+        file = ../../secrets/bitcoind-rpc-hmac.age;
+        owner = config.nixSpace.services.bitcoind.user;
+        mode = "0400";
+      };
     };
-  };
 
   systemd.network.links."10-net10g" = {
     matchConfig.MACAddress = "34:c8:d6:b3:05:6f";
