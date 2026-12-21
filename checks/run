@@ -9,6 +9,12 @@
 #   checks/run lint                lint this checkout with nxs-lint
 #                                  (statix, deadnix, shellcheck, ruff
 #                                  check, shebangs); exits 1 on any finding
+#   checks/run eval [--nix-space <checkout>]
+#                                  evaluate every host and home to its
+#                                  derivation, building nothing; exits 1
+#                                  if any fails. --nix-space evaluates
+#                                  against a nix-space checkout in place
+#                                  of the one pete/flake.lock pins
 #
 # The tools are nix-space's nxs-treefmt and nxs-lint, built by
 # checks/tools.nix from the nix-space and nixpkgs pete/flake.lock pins:
@@ -19,6 +25,8 @@ set -euo pipefail
 
 checks_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 root="$(git -C "$checks_dir" rev-parse --show-toplevel)"
+scratch=""
+trap '[ -z "$scratch" ] || rm -rf "$scratch"' EXIT
 
 die() {
 	printf '\nchecks: %s\n' "$*" >&2
@@ -63,8 +71,97 @@ lint() {
 		|| die "nxs-lint found mistakes (above). Fix them, or suppress one on its line with a comment saying why, then push again."
 }
 
+# evaluate [--nix-space <checkout>]: every NixOS and nix-darwin host
+# evaluated to its system derivation, and every home to its activation
+# package, building nothing. That is cheap, and catches most breakage: a
+# missing option, a typo, a module that no longer fits.
+#
+# Each configuration is evaluated in a Nix process of its own. One process
+# for all of them would hold everything it had evaluated until it
+# exited; one each keeps the peak to the largest single configuration,
+# which matters on CI runners with little memory.
+evaluate() {
+	local override=()
+	if [ $# -gt 0 ]; then
+		[ "$1" = "--nix-space" ] && [ $# -eq 2 ] || usage
+		local nix_space
+		nix_space="$(cd "$2" && git rev-parse --show-toplevel)" \
+			|| die "$2 is not a nix-space checkout."
+		# git+file: only the files git tracks, as GitHub has them, with any
+		# uncommitted edits to them.
+		override=(--override-input nix-space "git+file://$nix_space")
+		echo "checks: evaluating against the nix-space at $nix_space"
+	fi
+	# Read through git, so only tracked files count, as on GitHub. A lock
+	# changed by --nix-space is never written back.
+	local flake="git+file://$root?dir=pete"
+	local eval_args=(--no-write-lock-file "${override[@]}")
+
+	# names <output> <attr path in each> <label>: one line per
+	# configuration in a flake output, "<label>/<name> <installable>".
+	names() {
+		nix_ eval --raw "${eval_args[@]}" "$flake#$1" --apply "
+			configs: builtins.concatStringsSep \"\" (map
+				(name: \"$3/\${name} $1.\\\"\${name}\\\".$2\n\")
+				(builtins.attrNames configs))"
+	}
+	# $(...) drops each list's last newline, so the lists are joined with
+	# printf, one line each, rather than glued end to end.
+	# Nix's notes go to a log, shown only if listing fails: with
+	# --nix-space, every run would otherwise repeat the lock change.
+	local logs nixos darwin homes list
+	logs="$(mktemp -d)"
+	scratch="$logs"
+	if ! { nixos="$(names nixosConfigurations config.system.build.toplevel.drvPath nixos)" \
+		&& darwin="$(names darwinConfigurations config.system.build.toplevel.drvPath darwin)" \
+		&& homes="$(names homeConfigurations activationPackage.drvPath home)"; } 2>"$logs/list"; then
+		cat "$logs/list" >&2
+		die "pete/flake.nix doesn't evaluate (Nix's error is above)."
+	fi
+	list="$(printf '%s\n' "$nixos" "$darwin" "$homes" | grep -v '^$')"
+
+	local failed=() label installable started seconds drv
+
+	# Covered: every folder in pete/hosts is a host in the flake, so a new
+	# host can't silently go unchecked because it was left out of
+	# hostNames.
+	local folder missing=()
+	for folder in $(git -C "$root" ls-files pete/hosts | cut -d / -f 3 | sort -u); do
+		grep -qE "^(nixos|darwin)/$folder " <<<"$list" || missing+=("$folder")
+	done
+	if [ "${#missing[@]}" -eq 0 ]; then
+		echo "ok   covered: every folder in pete/hosts is evaluated"
+	else
+		echo "FAIL covered: pete/hosts has folders the flake doesn't build: ${missing[*]} (add them to hostNames in pete/flake.nix)"
+		failed+=(covered)
+	fi
+
+	while read -r label installable; do
+		started="$(date +%s)"
+		if drv="$(nix_ eval --raw "${eval_args[@]}" "$flake#$installable" 2>"$logs/${label//\//_}")"; then
+			seconds=$(($(date +%s) - started))
+			echo "ok   $label (${seconds}s) $drv"
+		else
+			seconds=$(($(date +%s) - started))
+			echo "FAIL $label (${seconds}s); Nix's error:"
+			# Without Nix's notes about the lock (and the input URLs under
+			# them), which --nix-space makes on every run.
+			grep -v -E "^(warning: |• (Added|Updated) input|    '|  → '|    follows )" "$logs/${label//\//_}" \
+				| tail -n 30 | sed 's/^/       /'
+			failed+=("$label")
+		fi
+	done <<<"$list"
+
+	[ "${#failed[@]}" -eq 0 ] || die "${#failed[@]} failed: ${failed[*]}"
+	printf '\nchecks: every host and home evaluated.\n'
+}
+
 case "${1:-}" in
 	format) format ;;
 	lint) lint ;;
+	eval)
+		shift
+		evaluate "$@"
+		;;
 	*) usage ;;
 esac
