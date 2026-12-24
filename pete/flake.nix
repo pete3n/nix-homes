@@ -36,8 +36,8 @@
     nix-slop-dev.url = "github:pete3n/nix-slop-dev";
 
     nixvim = {
-      url = "github:pete3n/nixvim-flake?ref=nixos-26.11";
-      inputs.nixpkgs.follows = "nixpkgs";
+      url = "https://flakehub.com/f/pete3n/nixvim-flake/0.1.0";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
     hyprcursor.url = "github:hyprwm/hyprcursor";

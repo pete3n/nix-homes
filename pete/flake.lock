@@ -225,11 +225,11 @@
       },
       "locked": {
         "dir": "pkgs/firefox-addons",
-        "lastModified": 1797739376,
-        "narHash": "sha256-QwazafgYx7lbhNtMmQ8E4KlnTMiY3/GpHqTXFRnU/WI=",
+        "lastModified": 1797998560,
+        "narHash": "sha256-0ReCFG7Y1V9rLCwAsK7Pbio4AN+S06yz4KkJkPG7eOw=",
         "owner": "rycee",
         "repo": "nur-expressions",
-        "rev": "b3a48abcd61ca9689b2244c589015cf301c2d5d0",
+        "rev": "0bd12a9c825f3d7dbf7889b669e8600d2240ac6a",
         "type": "gitlab"
       },
       "original": {
@@ -683,11 +683,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797707260,
-        "narHash": "sha256-ehi8A4iDuxBJs3G8zwIRvY9o/jE2Gr4xT2SD0bMZoPk=",
+        "lastModified": 1798049532,
+        "narHash": "sha256-b/HhfOvO34osBb7R51bHJ9y/+YeLLVG2q4CiVHObHJI=",
         "owner": "hyprwm",
         "repo": "hyprland-plugins",
-        "rev": "530e56f22efdf6aecb71693af49d250524a8cdf3",
+        "rev": "dcef5405db909e1b4a24849418b3593b86197f53",
         "type": "github"
       },
       "original": {
@@ -1046,11 +1046,11 @@
         "nixpkgs-unstable": "nixpkgs-unstable"
       },
       "locked": {
-        "lastModified": 1797620872,
-        "narHash": "sha256-VXiZZU2SpbDslwOwn9MPOpxs11jl4Kn+ARZRujqByMg=",
+        "lastModified": 1797867400,
+        "narHash": "sha256-SscoHDV+SmcRX7cs4ww1tubXsiFdCQU7WK2XRZdn9Lg=",
         "owner": "pete3n",
         "repo": "nix-slop-dev",
-        "rev": "4a9c3c80aaf445a60519dac0566cf2c2a2b42619",
+        "rev": "8646cce9317d96e39b73beadd5579a3423fb4e76",
         "type": "github"
       },
       "original": {
@@ -1062,10 +1062,10 @@
     "nix-space": {
       "flake": false,
       "locked": {
-        "lastModified": 1797798331,
-        "narHash": "sha256-TcEa5yWV/xaWN+b3ba1pAql0YqcbjTSLnL9ZuJpe0fI=",
+        "lastModified": 1797811218,
+        "narHash": "sha256-g4WjOyLC+lVy2KGQA4Tva81Y2K8XBk0ISxdYJO/EIto=",
         "ref": "main",
-        "rev": "be207c4b5eb3f6cdb1f7b2658e52ec035d3f2358",
+        "rev": "43d067c30088680bdb257a968718e12fc749d0f3",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/pete3n/nix-space.git"
@@ -1198,34 +1198,18 @@
         "url": "https://flakehub.com/f/NixOS/nixpkgs/0.1"
       }
     },
-    "nixpkgs-unstable_3": {
-      "locked": {
-        "lastModified": 1796087880,
-        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "nixpkgs_10": {
       "locked": {
-        "lastModified": 1796009367,
-        "narHash": "sha256-gxzydX7Fzv05DYABur5VB/qZtNrj6lEris2qdD2IuaE=",
+        "lastModified": 1796020869,
+        "narHash": "sha256-jUnXp3BS27F5TjsJ9xoY1wd+FWLFX8XU2AI+4c2gSBo=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "8ffbc60b79e394393670d18a3c9a6b3d72aac6eb",
+        "rev": "7687e73ff4391c39d61e37f5628756e47bfb0cdf",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
-        "ref": "nixos-26.11",
+        "ref": "nixpkgs-unstable",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -1340,12 +1324,12 @@
     },
     "nixpkgs_9": {
       "locked": {
-        "lastModified": 1797630458,
-        "narHash": "sha256-YUuczPj9zHlTbte2pekR56cN5hZ5B9ykGG3jCao9bEo=",
-        "rev": "458eea23fac6699754aa45b16e705cbb3ce75ef3",
-        "revCount": 1132586,
+        "lastModified": 1797808816,
+        "narHash": "sha256-vJFigjmXHH8iHNqF5rExgZeRZktXNgyxaGLo+jFnY28=",
+        "rev": "1fbe61b5b2777efca71359c92e61e1a638760997",
+        "revCount": 1132759,
         "type": "tarball",
-        "url": "https://api.flakehub.com/f/pinned/NixOS/nixpkgs/0.2611.1132586%2Brev-458eea23fac6699754aa45b16e705cbb3ce75ef3/01a291f3-fd9a-7ba2-ba5d-c161afd0465d/source.tar.gz"
+        "url": "https://api.flakehub.com/f/pinned/NixOS/nixpkgs/0.2611.1132759%2Brev-1fbe61b5b2777efca71359c92e61e1a638760997/01a299ad-fcae-7883-bb21-bf9593a3fe4a/source.tar.gz"
       },
       "original": {
         "type": "tarball",
@@ -1355,24 +1339,21 @@
     "nixvim": {
       "inputs": {
         "nixpkgs": [
-          "nixpkgs"
+          "nixpkgs-unstable"
         ],
-        "nixpkgs-unstable": "nixpkgs-unstable_3",
         "nixvim": "nixvim_2"
       },
       "locked": {
-        "lastModified": 1796657853,
-        "narHash": "sha256-QvFMUcE9ajTM5h+FiCrs57vqtsVl0xWlVafdorLsaSA=",
-        "owner": "pete3n",
-        "repo": "nixvim-flake",
-        "rev": "816b13e49d9092337cc87ff0887dbfac150871c7",
-        "type": "github"
+        "lastModified": 1798055519,
+        "narHash": "sha256-vHlwKX7/pNvMFv+krk/sIElWJrqplRR050un8NT3UAI=",
+        "rev": "c13099ac9886abdf51999e0b1ae789a5bc886fbd",
+        "revCount": 264,
+        "type": "tarball",
+        "url": "https://api.flakehub.com/f/pinned/pete3n/nixvim-flake/0.1.0/01a2a479-1eb4-7362-b382-456275e3a7ea/source.tar.gz"
       },
       "original": {
-        "owner": "pete3n",
-        "ref": "nixos-26.11",
-        "repo": "nixvim-flake",
-        "type": "github"
+        "type": "tarball",
+        "url": "https://flakehub.com/f/pete3n/nixvim-flake/0.1.0"
       }
     },
     "nixvim_2": {
@@ -1382,16 +1363,16 @@
         "systems": "systems_6"
       },
       "locked": {
-        "lastModified": 1796144114,
-        "narHash": "sha256-HmyZv0gA+w9Du7Ki9pIEyZxY95Zk/Ps9loizCNszQ+8=",
+        "lastModified": 1796767873,
+        "narHash": "sha256-x3cu6AZKei3BG8NfQTQ0jX06tDyxgHGB1hl9WzNx1ug=",
         "owner": "nix-community",
         "repo": "nixvim",
-        "rev": "ab37930d067069ce5ae18d656a5b4a6d0633e207",
+        "rev": "7a670a66c735f4d27b61975625582d535ae85644",
         "type": "github"
       },
       "original": {
         "owner": "nix-community",
-        "ref": "nixos-26.11",
+        "ref": "main",
         "repo": "nixvim",
         "type": "github"
       }
@@ -1522,6 +1503,7 @@
       },
       "original": {
         "owner": "nix-systems",
+        "ref": "future-26.11",
         "repo": "default",
         "type": "github"
       }
