@@ -34,6 +34,9 @@ in
       nixvim = {
         enable = true;
         package = inputs.nixvim.packages.${nixSpaceAttrs.system}.default;
+        settings.language_support = {
+          c.enable = true;
+        };
       };
 
       firefox = {

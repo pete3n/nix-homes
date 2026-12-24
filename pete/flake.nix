@@ -36,7 +36,7 @@
     nix-slop-dev.url = "github:pete3n/nix-slop-dev";
 
     nixvim = {
-      url = "https://flakehub.com/f/pete3n/nixvim-flake/0.1.0";
+      url = "https://flakehub.com/f/pete3n/nixvim-flake/0.3.0";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
@@ -71,6 +71,21 @@
         "metallic1"
         "silver16"
       ];
+
+			# TODO: Fail when a host directory and its host field disagree:
+			#hostAttrs = lib.genAttrs hostNames (
+  		#  host:
+  		#  let
+  		#    attrs = nixSpaceLib.attrs.fromFile ./hosts/${host}/attrs.nix;
+  		#  in
+  		#  # Configurations are named after the directory, but nixd looks them up
+  		#  # by the host field, so the two must match.
+  		#  assert lib.assertMsg (attrs.host == host) ''
+  		#    hosts/${host}/attrs.nix sets host = "${attrs.host}", but its directory is "${host}". They must match.
+  		#  '';
+  		#  attrs
+  		#);
+
       hostAttrs = lib.genAttrs hostNames (host: nixSpaceLib.attrs.fromFile ./hosts/${host}/attrs.nix);
       systems = lib.unique (lib.mapAttrsToList (_: attr: attr.system) hostAttrs);
 
