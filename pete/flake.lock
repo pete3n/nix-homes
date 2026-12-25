@@ -225,11 +225,11 @@
       },
       "locked": {
         "dir": "pkgs/firefox-addons",
-        "lastModified": 1798084960,
-        "narHash": "sha256-28x+I62jsUFb2RdtPI8Ko8KtDO1T2q/Ybif2imukXsA=",
+        "lastModified": 1798171359,
+        "narHash": "sha256-1RqIe9S60XSzEKCMxwzkfhLmXId6vwdvY7+IDrI4yOs=",
         "owner": "rycee",
         "repo": "nur-expressions",
-        "rev": "2bf4721290ec157012f9356c7d6c8a37ba4d4cd6",
+        "rev": "eae51043545e96eb41f9bbb9348649ec91515eb3",
         "type": "gitlab"
       },
       "original": {
@@ -1062,10 +1062,10 @@
     "nix-space": {
       "flake": false,
       "locked": {
-        "lastModified": 1797811218,
-        "narHash": "sha256-g4WjOyLC+lVy2KGQA4Tva81Y2K8XBk0ISxdYJO/EIto=",
+        "lastModified": 1798200572,
+        "narHash": "sha256-j7iUlxaDrwjYtatnu5zN55GDWRQFHZ7K6XcrkzNgBW4=",
         "ref": "main",
-        "rev": "43d067c30088680bdb257a968718e12fc749d0f3",
+        "rev": "d6e4df8e26b8ca5dd9d5bcf272c9f51537197f70",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/pete3n/nix-space.git"
@@ -1186,12 +1186,12 @@
     },
     "nixpkgs-unstable_2": {
       "locked": {
-        "lastModified": 1797460341,
-        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
-        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
-        "revCount": 1143916,
+        "lastModified": 1798133650,
+        "narHash": "sha256-2rvXFYkA23euPm2t5DRYd3QPDFRqZ29gRciOCJCUpuU=",
+        "rev": "cdaea047fcab9e534ffff5011e32872ec500665d",
+        "revCount": 1151249,
         "type": "tarball",
-        "url": "https://api.flakehub.com/f/pinned/NixOS/nixpkgs/0.1.1143916%2Brev-23bf3288d87fd6d46b0f2ef6e7050b770839f5d6/01a284ac-09ed-7462-8af0-848672a72ec4/source.tar.gz"
+        "url": "https://api.flakehub.com/f/pinned/NixOS/nixpkgs/0.1.1151249%2Brev-cdaea047fcab9e534ffff5011e32872ec500665d/01a2ac70-9ad0-7882-9511-2b07bb17dcf0/source.tar.gz"
       },
       "original": {
         "type": "tarball",
