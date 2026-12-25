@@ -2,7 +2,8 @@
   inputs = {
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/*";
     nixpkgs.url = "https://flakehub.com/f/NixOS/nixpkgs/0.2611";
-    nixpkgs-unstable.url = "https://flakehub.com/f/NixOS/nixpkgs/0.1";
+		nixpkgs-unstable.url = "https://flakehub.com/f/NixOS/nixpkgs/=0.1.1143916";
+		#nixpkgs-unstable.url = "https://flakehub.com/f/NixOS/nixpkgs/0.1";
 
     nix-darwin = {
       url = "https://flakehub.com/f/nix-darwin/nix-darwin/0.2611";
