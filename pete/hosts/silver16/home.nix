@@ -43,5 +43,12 @@
     };
 
     services.powerproud.backlightDevice = "nvidia_wmi_ec_backlight";
+
+    programs.terminals.ghostty.bell = {
+      enable = true;
+      volume = 0.75;
+    };
+
+    programs.multiplexers.tmux.bellPopup = true;
   };
 }

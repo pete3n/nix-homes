@@ -2,8 +2,8 @@
   inputs = {
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/*";
     nixpkgs.url = "https://flakehub.com/f/NixOS/nixpkgs/0.2611";
-		nixpkgs-unstable.url = "https://flakehub.com/f/NixOS/nixpkgs/=0.1.1143916";
-		#nixpkgs-unstable.url = "https://flakehub.com/f/NixOS/nixpkgs/0.1";
+    nixpkgs-unstable.url = "https://flakehub.com/f/NixOS/nixpkgs/=0.1.1143916";
+    #nixpkgs-unstable.url = "https://flakehub.com/f/NixOS/nixpkgs/0.1";
 
     nix-darwin = {
       url = "https://flakehub.com/f/nix-darwin/nix-darwin/0.2611";
@@ -73,19 +73,19 @@
         "silver16"
       ];
 
-			# TODO: Fail when a host directory and its host field disagree:
-			#hostAttrs = lib.genAttrs hostNames (
-  		#  host:
-  		#  let
-  		#    attrs = nixSpaceLib.attrs.fromFile ./hosts/${host}/attrs.nix;
-  		#  in
-  		#  # Configurations are named after the directory, but nixd looks them up
-  		#  # by the host field, so the two must match.
-  		#  assert lib.assertMsg (attrs.host == host) ''
-  		#    hosts/${host}/attrs.nix sets host = "${attrs.host}", but its directory is "${host}". They must match.
-  		#  '';
-  		#  attrs
-  		#);
+      # TODO: Fail when a host directory and its host field disagree:
+      #hostAttrs = lib.genAttrs hostNames (
+      #  host:
+      #  let
+      #    attrs = nixSpaceLib.attrs.fromFile ./hosts/${host}/attrs.nix;
+      #  in
+      #  # Configurations are named after the directory, but nixd looks them up
+      #  # by the host field, so the two must match.
+      #  assert lib.assertMsg (attrs.host == host) ''
+      #    hosts/${host}/attrs.nix sets host = "${attrs.host}", but its directory is "${host}". They must match.
+      #  '';
+      #  attrs
+      #);
 
       hostAttrs = lib.genAttrs hostNames (host: nixSpaceLib.attrs.fromFile ./hosts/${host}/attrs.nix);
       systems = lib.unique (lib.mapAttrsToList (_: attr: attr.system) hostAttrs);
