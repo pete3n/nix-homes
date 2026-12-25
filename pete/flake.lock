@@ -1062,10 +1062,10 @@
     "nix-space": {
       "flake": false,
       "locked": {
-        "lastModified": 1798200572,
-        "narHash": "sha256-j7iUlxaDrwjYtatnu5zN55GDWRQFHZ7K6XcrkzNgBW4=",
+        "lastModified": 1798227579,
+        "narHash": "sha256-P2pmqjxieULJQ8/POxX1x4L1Crips3Z1mfgRZdVe6RM=",
         "ref": "main",
-        "rev": "d6e4df8e26b8ca5dd9d5bcf272c9f51537197f70",
+        "rev": "374bb3ed62ee667f275d91ad4a85bd2d39a3bc4a",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/pete3n/nix-space.git"
